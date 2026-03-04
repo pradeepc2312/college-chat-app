@@ -19,17 +19,20 @@ const server = http.createServer(app);
 // Get the client URL from environment variables for production
 const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5173';
 
+// CORS origin - allow localhost on any development port in development mode
+const corsOrigin = process.env.NODE_ENV === 'production' ? CLIENT_URL : /^http:\/\/localhost:\d+$/;
+
 // Socket.IO server setup
 const io = new Server(server, {
   cors: {
-    origin: CLIENT_URL,
+    origin: corsOrigin,
     methods: ['GET', 'POST'],
   },
 });
 
 // Middleware
 app.use(cors({
-  origin: CLIENT_URL,
+  origin: corsOrigin,
 }));
 app.use(express.json());
 
